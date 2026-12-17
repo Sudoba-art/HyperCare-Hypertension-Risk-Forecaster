@@ -6,6 +6,8 @@ Predicts whether a patient will be hypertensive 6, 12, 15, 18 or 24 months ahead
 
 ## Dashboard
 
+The app’s source code is not included in this repository.
+
 - **Patients:** load an existing patient by ID
 - **Forecast:** risk at all five horizons and blood pressure trend
 - **Analytics:** visit history and comparison with the training data
@@ -24,11 +26,32 @@ About 42,000 visits from 17,700 patients at a hypertension specialist centre (19
 - Logistic Regression, Random Forest and XGBoost compared
 - Predictions explained with SHAP
 
-## Results (test set AUROC, XGBoost)
+## Results
 
-| Horizon (months) | 6 | 12 | 15 | 18 | 24 |
+### Model comparison (12-month horizon, test set)
+
+| Model | AUROC | AUPRC | F1 | Precision | Recall | Brier |
+|---|---|---|---|---|---|---|
+| Logistic Regression | 0.855 | 0.939 | 0.840 | 0.868 | 0.814 | 0.149 |
+| Random Forest | 0.865 | 0.943 | 0.829 | 0.910 | 0.762 | 0.143 |
+| XGBoost | 0.867 | 0.945 | 0.841 | 0.891 | 0.797 | 0.138 |
+| XGBoost (tuned) | 0.867 | 0.945 | 0.838 | 0.900 | 0.784 | 0.138 |
+
+For Brier score, lower is better.
+
+### AUROC across horizons
+
+| Model | 6 mo | 12 mo | 15 mo | 18 mo | 24 mo |
 |---|---|---|---|---|---|
-| AUROC | 0.81 | 0.87 | 0.89 | 0.90 | 0.91 |
+| Logistic Regression | 0.786 | 0.855 | 0.888 | 0.895 | 0.906 |
+| Random Forest | 0.805 | 0.865 | 0.891 | 0.896 | 0.908 |
+| XGBoost | 0.808 | 0.867 | 0.893 | 0.900 | 0.912 |
+
+XGBoost is the best model at every horizon.
+
+### Key predictors
+
+SHAP values and Random Forest feature importance point to recent blood pressure, age, BMI, years with hypertension, carotid artery thickness (IMT) and number of blood pressure medications.
 
 ## Limitations
 
