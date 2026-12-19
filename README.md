@@ -6,8 +6,6 @@ Predicts whether a patient will be hypertensive 6, 12, 15, 18 or 24 months ahead
 
 ## Dashboard
 
-The app’s source code is not included in this repository.
-
 - **Patients:** load an existing patient by ID
 - **Forecast:** risk at all five horizons and blood pressure trend
 - **Analytics:** visit history and comparison with the training data
@@ -57,6 +55,18 @@ SHAP values and Random Forest feature importance point to recent blood pressure,
 
 The data comes from a single centre and the model has not been externally validated. It is not intended for medical decisions.
 
-## Run the notebook
+## Files
 
-Install the libraries with `pip install -r requirements.txt`, then open `Model_prediction.ipynb`. It needs `df_preprocessed_p3.csv`, which is not shared.
+- `app.py`, `patient_data.py` – Streamlit dashboard
+- `train_models.py` – trains the five XGBoost models
+- `Model_prediction.ipynb` – data exploration, model comparison and SHAP
+- `models/` – trained models and metadata
+
+## Run locally
+
+```bash
+pip install -r requirements.txt
+streamlit run app.py
+```
+
+Without the dataset, the app still works for manual patient entry. The notebook and `train_models.py` need `df_preprocessed_p3.csv`, which is not shared.
